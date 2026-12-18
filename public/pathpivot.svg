@@ -1,0 +1,13 @@
+<!-- 品牌标记 src/assets/pathpivot.svg 用山峰与上行小径标识景枢知途 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <defs>
+    <linearGradient id="ridge" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#98ffeb"/>
+      <stop offset="1" stop-color="#18d6be"/>
+    </linearGradient>
+  </defs>
+  <!-- 留白形成向山顶延伸的路径 -->
+  <circle cx="34" cy="9" r="4" fill="#ffae35"/>
+  <path fill="url(#ridge)" d="M1.7 34.7 18.4 6.8a4.2 4.2 0 0 1 7.2 0l4.3 7.4L23 25.7l-2.8-4.8-9 15.6a4 4 0 0 1-3.5 2H4a2.5 2.5 0 0 1-2.3-3.8Z"/>
+  <path fill="#07b6a6" d="m14.2 38.5 6-10.2 2.8 4.8 9.1-15.3 10.2 16.9a2.5 2.5 0 0 1-2.2 3.8H14.2Z"/>
+</svg>
