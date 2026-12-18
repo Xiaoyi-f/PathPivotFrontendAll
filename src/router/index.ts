@@ -13,15 +13,15 @@ const routes = [
     meta: { guestOnly: true },
   },
   {
-    path: 'registry',
+    path: '/registry',
     name: 'registry', // 注册
     component: () => import('@/views/auth/RegistryView.vue'),
-    meta: { gustOnly: true },
+    meta: { guestOnly: true },
   },
 
   {
     path: '/app',
-    component: () => import('@/layouts/AppLayout.vue')
+    component: () => import('@/layouts/AppLayout.vue'),
     children: [
       {
         path: '',
