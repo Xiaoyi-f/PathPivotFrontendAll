@@ -18,6 +18,11 @@ const routes = [
     component: () => import('@/views/auth/RegistryView.vue'),
     meta: { guestOnly: true },
   },
+  {
+    path: '/miniprogram',
+    name: 'miniprogram', // 微信小程序介绍
+    component: () => import('@/views/public/MiniProgramView.vue'),
+  },
 
   {
     path: '/app',
