@@ -30,6 +30,11 @@ const routes = [
     component: () => import('@/views/onboarding/RoleSelectView.vue'),
   },
   {
+    path: '/onboarding/profile',
+    name: 'profile-info', // 补充信息
+    component: () => import('@/views/onboarding/ProfileInfoView.vue'),
+  },
+  {
     path: '/miniprogram',
     name: 'miniprogram', // 微信小程序介绍
     component: () => import('@/views/public/MiniProgramView.vue'),
@@ -44,7 +49,8 @@ const routes = [
         alias: 'dashboard',
         name: 'dashboard', // 首页 / 仪表盘
         component: () => import('@/views/app/DashboardView.vue'),
-      }, {
+      },
+      {
         path: 'career/explore',
         name: 'career-explore', // 职业探索
         component: () => import('@/views/career/CareerExploreView.vue'),
@@ -138,7 +144,7 @@ const routes = [
         name: 'profile-settings', // 个人中心
         component: () => import('@/views/settings/ProfileSettingsView.vue'),
       },
-    ]
+    ],
   },
 ]
 
@@ -151,7 +157,7 @@ const router = createRouter({
     } else {
       return { top: 0 }
     }
-  }
+  },
 })
 
 export default router

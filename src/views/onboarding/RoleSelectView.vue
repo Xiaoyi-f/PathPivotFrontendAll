@@ -20,13 +20,9 @@ const roles = [
   },
 ]
 
-// TODO(接口) 保存角色选择结果，按角色进入对应入口
+// TODO(接口) 保存角色选择结果，进入补充信息页
 function selectRole(key: string) {
-  if (key === 'tech') {
-    router.push('/app/learning')
-  } else {
-    router.push('/app/career/explore')
-  }
+  router.push(`/onboarding/profile?role=${key}`)
 }
 </script>
 
@@ -36,12 +32,17 @@ function selectRole(key: string) {
     <header class="sticky top-0 z-20 border-b border-stone-200/60 bg-white/60 backdrop-blur-xl">
       <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <RouterLink to="/" class="group flex items-center gap-2">
-          <img src="/pathpivot.svg" alt="景枢知途"
-            class="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+          <img
+            src="/pathpivot.svg"
+            alt="景枢知途"
+            class="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:scale-105"
+          />
           <span class="text-lg font-bold tracking-tight text-stone-900">景枢知途</span>
         </RouterLink>
-        <RouterLink to="/"
-          class="rounded-lg px-3 py-2 text-sm font-medium text-stone-600 transition-colors duration-300 hover:bg-stone-100 hover:text-stone-900">
+        <RouterLink
+          to="/"
+          class="rounded-lg px-3 py-2 text-sm font-medium text-stone-600 transition-colors duration-300 hover:bg-stone-100 hover:text-stone-900"
+        >
           返回首页
         </RouterLink>
       </nav>
@@ -51,15 +52,18 @@ function selectRole(key: string) {
     <section class="relative flex flex-1 items-center justify-center overflow-hidden">
       <div
         class="pointer-events-none absolute inset-0 bg-gradient-to-b from-emerald-50/70 via-white to-stone-50"
-        aria-hidden="true"></div>
+        aria-hidden="true"
+      ></div>
       <div
         class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(16,185,129,0.08)_1px,transparent_1px)] [background-size:22px_22px]"
-        aria-hidden="true"></div>
+        aria-hidden="true"
+      ></div>
 
       <div class="relative w-full max-w-2xl px-6 py-10">
         <div class="text-center">
           <span
-            class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-emerald-200/70 bg-emerald-50/80 px-3 py-1 text-xs font-medium text-emerald-700">
+            class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-emerald-200/70 bg-emerald-50/80 px-3 py-1 text-xs font-medium text-emerald-700"
+          >
             <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500"></span>
             选择角色
           </span>
@@ -68,41 +72,67 @@ function selectRole(key: string) {
           <div class="mt-4 flex items-center justify-center gap-3 sm:gap-4">
             <div class="xiaoshan-float flex shrink-0 flex-col items-center">
               <div
-                class="bubble relative rounded-2xl border border-emerald-200/70 bg-white/90 px-3 py-1.5 shadow-md backdrop-blur-xl">
+                class="bubble relative rounded-2xl border border-emerald-200/70 bg-white/90 px-3 py-1.5 shadow-md backdrop-blur-xl"
+              >
                 <span class="text-sm font-semibold text-emerald-700">Hi~</span>
                 <span
-                  class="bubble-tail absolute -bottom-[6px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-emerald-200/70 bg-white"></span>
+                  class="bubble-tail absolute -bottom-[6px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-emerald-200/70 bg-white"
+                ></span>
               </div>
               <img :src="xiaoshanSvg" alt="小山 AI 助手" class="h-20 w-20 sm:h-24 sm:w-24" />
             </div>
-            <h1 class="animate-fade-up text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl"
-              style="animation-delay: 100ms">
+            <h1
+              class="animate-fade-up text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl"
+              style="animation-delay: 100ms"
+            >
               先了解一下你
             </h1>
           </div>
-          <p class="animate-fade-up mx-auto mt-3 max-w-xl text-stone-600" style="animation-delay: 200ms">
+          <p
+            class="animate-fade-up mx-auto mt-3 max-w-xl text-stone-600"
+            style="animation-delay: 200ms"
+          >
             选择最符合你的角色，我们会据此定制你的学习路径与推荐内容。
           </p>
         </div>
 
         <div class="mt-10 grid gap-6 sm:grid-cols-2">
-          <button v-for="(role, index) in roles" :key="role.key" type="button" @click="selectRole(role.key)"
+          <button
+            v-for="(role, index) in roles"
+            :key="role.key"
+            type="button"
+            @click="selectRole(role.key)"
             class="animate-fade-up group rounded-3xl border border-white/60 bg-white/60 p-8 text-left shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-emerald-200 hover:bg-white hover:shadow-lg"
-            :style="{ animationDelay: `${300 + index * 100}ms` }">
+            :style="{ animationDelay: `${300 + index * 100}ms` }"
+          >
             <span
-              class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white">
-              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                aria-hidden="true">
+              class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white"
+            >
+              <svg
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
                 <path stroke-linecap="round" stroke-linejoin="round" :d="role.icon" />
               </svg>
             </span>
             <h2 class="mt-5 text-xl font-semibold text-stone-900">{{ role.title }}</h2>
             <p class="mt-2 text-sm leading-relaxed text-stone-600">{{ role.desc }}</p>
             <span
-              class="mt-6 inline-flex items-center gap-1 text-sm font-medium text-emerald-600 transition-all duration-300 group-hover:gap-2">
+              class="mt-6 inline-flex items-center gap-1 text-sm font-medium text-emerald-600 transition-all duration-300 group-hover:gap-2"
+            >
               选这个
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
-                aria-hidden="true">
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5" />
               </svg>
             </span>
@@ -148,7 +178,8 @@ function selectRole(key: string) {
 
 /* 气泡：弹性出现 + 轻微摆动 */
 .bubble {
-  animation: bubble-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both,
+  animation:
+    bubble-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both,
     bubble-sway 3.2s ease-in-out 0.8s infinite;
   transform-origin: bottom center;
 }
