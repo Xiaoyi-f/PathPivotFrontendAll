@@ -41,6 +41,7 @@ const routes = [
     children: [
       {
         path: '',
+        alias: 'dashboard',
         name: 'dashboard', // 首页 / 仪表盘
         component: () => import('@/views/app/DashboardView.vue'),
       }, {
