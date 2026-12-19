@@ -2,12 +2,13 @@
 import { RouterLink, RouterView } from 'vue-router'
 
 const navItems = [
-  { to: '/app', label: '首页' },
+  { to: '/app', label: '仪表盘' },
   { to: '/app/career/explore', label: '职业探索' },
-  { to: '/app/learning', label: '学习' },
-  { to: '/app/projects', label: '项目' },
-  { to: '/app/resume', label: '简历' },
+  { to: '/app/learning', label: '学习规划' }, // 路线规划 + 资源社区
+  { to: '/app/projects', label: '项目推荐' },
+  { to: '/app/experience', label: '面经分享' },
   { to: '/app/settings/profile', label: '个人中心' },
+  // 个人中心 - 岗位趋势报告 简历模板入口与简历
 ]
 </script>
 

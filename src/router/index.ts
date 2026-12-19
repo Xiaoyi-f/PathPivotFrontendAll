@@ -112,6 +112,11 @@ const routes = [
         props: true,
       },
       {
+        path: 'experience',
+        name: 'experience', // 面经分享
+        component: () => import('@/views/experience/ExperienceView.vue'),
+      },
+      {
         path: 'interviews/:sessionId/live',
         name: 'interview-live', // 正式模拟面试
         component: () => import('@/views/interviews/LiveInterviewView.vue'),

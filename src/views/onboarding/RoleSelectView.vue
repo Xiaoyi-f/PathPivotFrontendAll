@@ -19,9 +19,13 @@ const roles = [
   },
 ]
 
-// TODO(接口) 保存角色选择结果，下一步进入职业探索页
-function selectRole() {
-  router.push('/app/career/explore')
+// TODO(接口) 保存角色选择结果，按角色进入对应入口
+function selectRole(key: string) {
+  if (key === 'tech') {
+    router.push('/app/learning')
+  } else {
+    router.push('/app/career/explore')
+  }
 }
 </script>
 
@@ -68,7 +72,7 @@ function selectRole() {
         </div>
 
         <div class="mt-10 grid gap-6 sm:grid-cols-2">
-          <button v-for="(role, index) in roles" :key="role.key" type="button" @click="selectRole"
+          <button v-for="(role, index) in roles" :key="role.key" type="button" @click="selectRole(role.key)"
             class="animate-fade-up group rounded-3xl border border-white/60 bg-white/60 p-8 text-left shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-emerald-200 hover:bg-white hover:shadow-lg"
             :style="{ animationDelay: `${300 + index * 100}ms` }">
             <span
