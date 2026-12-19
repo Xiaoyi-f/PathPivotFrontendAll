@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink, useRouter } from 'vue-router'
+import xiaoshanSvg from '@/xiaoshan/xiaoshan.svg'
 
 const router = useRouter()
 
@@ -62,10 +63,23 @@ function selectRole(key: string) {
             <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500"></span>
             选择角色
           </span>
-          <h1 class="animate-fade-up mt-4 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl"
-            style="animation-delay: 100ms">
-            先了解一下你
-          </h1>
+
+          <!-- 「小山」角色 + 气泡（标题左侧） -->
+          <div class="mt-4 flex items-center justify-center gap-3 sm:gap-4">
+            <div class="xiaoshan-float flex shrink-0 flex-col items-center">
+              <div
+                class="bubble relative rounded-2xl border border-emerald-200/70 bg-white/90 px-3 py-1.5 shadow-md backdrop-blur-xl">
+                <span class="text-sm font-semibold text-emerald-700">Hi~</span>
+                <span
+                  class="bubble-tail absolute -bottom-[6px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-emerald-200/70 bg-white"></span>
+              </div>
+              <img :src="xiaoshanSvg" alt="小山 AI 助手" class="h-20 w-20 sm:h-24 sm:w-24" />
+            </div>
+            <h1 class="animate-fade-up text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl"
+              style="animation-delay: 100ms">
+              先了解一下你
+            </h1>
+          </div>
           <p class="animate-fade-up mx-auto mt-3 max-w-xl text-stone-600" style="animation-delay: 200ms">
             选择最符合你的角色，我们会据此定制你的学习路径与推荐内容。
           </p>
@@ -114,5 +128,51 @@ function selectRole(key: string) {
 
 .animate-fade-up {
   animation: fade-up 0.6s ease-out both;
+}
+
+/* 小山角色：整体轻微浮动 */
+.xiaoshan-float {
+  animation: xiaoshan-bob 3.2s ease-in-out infinite;
+}
+
+@keyframes xiaoshan-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* 气泡：弹性出现 + 轻微摆动 */
+.bubble {
+  animation: bubble-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both,
+    bubble-sway 3.2s ease-in-out 0.8s infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes bubble-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes bubble-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-2px) rotate(-1.5deg);
+  }
 }
 </style>

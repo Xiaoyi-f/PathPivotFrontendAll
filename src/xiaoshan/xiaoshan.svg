@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="小山 AI 助手">
+  <defs>
+    <linearGradient id="xsBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#98ffeb"/>
+      <stop offset="0.55" stop-color="#18d6be"/>
+      <stop offset="1" stop-color="#07b6a6"/>
+    </linearGradient>
+    <linearGradient id="xsSun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#ffae35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 太阳：光芒缓慢旋转 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 120 34" to="360 120 34" dur="16s" repeatCount="indefinite"/>
+    <g stroke="#ffae35" stroke-width="3" stroke-linecap="round" opacity="0.8">
+      <line x1="120" y1="16" x2="120" y2="8"/>
+      <line x1="120" y1="52" x2="120" y2="60"/>
+      <line x1="102" y1="34" x2="94" y2="34"/>
+      <line x1="138" y1="34" x2="146" y2="34"/>
+      <line x1="107" y1="21" x2="101" y2="15"/>
+      <line x1="133" y1="21" x2="139" y2="15"/>
+      <line x1="107" y1="47" x2="101" y2="53"/>
+      <line x1="133" y1="47" x2="139" y2="53"/>
+    </g>
+  </g>
+  <circle cx="120" cy="34" r="13" fill="url(#xsSun)"/>
+
+  <!-- 小山：整体轻微漂浮 -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" repeatCount="indefinite"/>
+
+    <!-- 山体 -->
+    <path d="M80 40 C92 50 112 66 124 94 C132 112 128 128 116 128 L44 128 C32 128 28 112 36 94 C48 66 68 50 80 40 Z" fill="url(#xsBody)"/>
+
+    <!-- 脚 -->
+    <ellipse cx="64" cy="132" rx="10" ry="5.5" fill="#07b6a6"/>
+    <ellipse cx="96" cy="132" rx="10" ry="5.5" fill="#07b6a6"/>
+
+    <!-- 左臂 -->
+    <path d="M42 98 C33 100 28 108 30 116" fill="none" stroke="#0aa89a" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- 右臂（挥手） -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-18 118 96;18 118 96;-18 118 96" dur="1.5s" repeatCount="indefinite"/>
+      <path d="M118 96 C126 90 133 86 135 76" fill="none" stroke="#0aa89a" stroke-width="8" stroke-linecap="round"/>
+    </g>
+
+    <!-- 上行小径（品牌元素） -->
+    <path d="M60 122 C64 110 70 98 80 88 C84 82 87 76 89 68" fill="none" stroke="#eafaf6" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- 脸 -->
+    <g>
+      <g>
+        <animate attributeName="opacity" values="1;1;0.1;1;1" keyTimes="0;0.44;0.5;0.56;1" dur="4.5s" repeatCount="indefinite"/>
+        <ellipse cx="68" cy="70" rx="4.2" ry="4.8" fill="#064b46"/>
+        <ellipse cx="92" cy="70" rx="4.2" ry="4.8" fill="#064b46"/>
+        <circle cx="69.6" cy="68.4" r="1.5" fill="#ffffff"/>
+        <circle cx="93.6" cy="68.4" r="1.5" fill="#ffffff"/>
+      </g>
+      <circle cx="58" cy="82" r="4.5" fill="#ff8f5f" opacity="0.4"/>
+      <circle cx="102" cy="82" r="4.5" fill="#ff8f5f" opacity="0.4"/>
+      <path d="M73 84 Q80 92 87 84" fill="none" stroke="#064b46" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
