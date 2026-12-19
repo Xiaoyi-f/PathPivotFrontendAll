@@ -19,6 +19,12 @@ const routes = [
     meta: { guestOnly: true },
   },
   {
+    path: '/forgot-password',
+    name: 'forgot-password', // 忘记密码
+    component: () => import('@/views/auth/ForgotPasswordView.vue'),
+    meta: { guestOnly: true },
+  },
+  {
     path: '/miniprogram',
     name: 'miniprogram', // 微信小程序介绍
     component: () => import('@/views/public/MiniProgramView.vue'),

@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-stone-50 text-stone-800 antialiased">
+  <div class="hide-scrollbar h-screen overflow-y-auto bg-stone-50 text-stone-800 antialiased">
     <!-- 顶部导航（毛玻璃） -->
     <header class="sticky top-0 z-20 border-b border-stone-200/60 bg-white/60 backdrop-blur-xl">
       <nav class="mx-auto flex max-w-6xl items-center px-6 py-4">
@@ -301,5 +301,14 @@ onBeforeUnmount(() => {
 .dropdown-enter-from,
 .dropdown-leave-to {
   opacity: 0;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 </style>
