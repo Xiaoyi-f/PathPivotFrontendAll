@@ -24,19 +24,21 @@ const interestOptions = [
 ]
 const selectedInterests = ref<string[]>([])
 const customInterest = ref('')
+const MAX_INTERESTS = 3
+const isInterestsFull = computed(() => selectedInterests.value.length >= MAX_INTERESTS)
 
 function toggleInterest(key: string) {
   const idx = selectedInterests.value.indexOf(key)
   if (idx >= 0) {
     selectedInterests.value.splice(idx, 1)
-  } else {
+  } else if (!isInterestsFull.value) {
     selectedInterests.value.push(key)
   }
 }
 
 function addCustomInterest() {
   const v = customInterest.value.trim()
-  if (!v || selectedInterests.value.includes(v)) return
+  if (!v || selectedInterests.value.includes(v) || isInterestsFull.value) return
   selectedInterests.value.push(v)
   customInterest.value = ''
 }
@@ -134,21 +136,34 @@ function handleSubmit() {
         >
           <!-- 兴趣方向 -->
           <div>
-            <label class="mb-2 block text-sm font-medium text-stone-700">
-              感兴趣的计算机方向 / 专业
-              <span class="ml-1 text-xs font-normal text-stone-400">可多选</span>
+            <label
+              class="mb-2 flex items-center justify-between text-sm font-medium text-stone-700"
+            >
+              <span>
+                感兴趣的计算机方向 / 专业
+                <span class="ml-1 text-xs font-normal text-stone-400">可多选</span>
+              </span>
+              <span
+                class="text-xs font-normal"
+                :class="isInterestsFull ? 'text-emerald-600' : 'text-stone-400'"
+              >
+                {{ selectedInterests.length }}/{{ MAX_INTERESTS }}
+              </span>
             </label>
             <div class="flex flex-wrap gap-2">
               <button
                 v-for="opt in interestOptions"
                 :key="opt.key"
                 type="button"
+                :disabled="!selectedInterests.includes(opt.key) && isInterestsFull"
                 @click="toggleInterest(opt.key)"
                 :class="[
                   'rounded-full border px-3.5 py-2 text-sm transition-all duration-200',
                   selectedInterests.includes(opt.key)
                     ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm'
-                    : 'border-stone-200 bg-white/80 text-stone-700 hover:border-emerald-300 hover:bg-emerald-50',
+                    : isInterestsFull
+                      ? 'cursor-not-allowed border-stone-200 bg-white/50 text-stone-300'
+                      : 'border-stone-200 bg-white/80 text-stone-700 hover:border-emerald-300 hover:bg-emerald-50',
                 ]"
               >
                 {{ opt.label }}
@@ -158,14 +173,16 @@ function handleSubmit() {
               <input
                 v-model="customInterest"
                 type="text"
-                placeholder="其他方向，可自定义输入"
+                :disabled="isInterestsFull"
+                :placeholder="isInterestsFull ? '最多选择 3 个方向' : '其他方向，可自定义输入'"
                 @keydown.enter.prevent="addCustomInterest"
-                class="w-full flex-1 rounded-xl border border-stone-200 bg-white/80 px-4 py-2.5 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                class="w-full flex-1 rounded-xl border border-stone-200 bg-white/80 px-4 py-2.5 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:bg-stone-100 disabled:text-stone-400"
               />
               <button
                 type="button"
+                :disabled="isInterestsFull"
                 @click="addCustomInterest"
-                class="h-10 shrink-0 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-sm font-medium text-emerald-700 transition hover:bg-emerald-100"
+                class="h-10 shrink-0 rounded-xl border border-emerald-200 bg-emerald-50 px-4 text-sm font-medium text-emerald-700 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 添加
               </button>
