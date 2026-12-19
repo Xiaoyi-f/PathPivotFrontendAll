@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 
 // 注册表单（后端认证接口未就绪，提交为占位）
 const email = ref('')
@@ -10,6 +10,7 @@ const confirmPassword = ref('')
 const captcha = ref('')
 const showPassword = ref(false)
 const showConfirmPassword = ref(false)
+const router = useRouter()
 
 // 图片验证码：前端生成 4 位字母数字（演示用，正式环境应由后端下发图片）
 const CAPTCHA_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -68,9 +69,14 @@ function sendEmailCode() {
   // 占位：待接入后端
 }
 
-// TODO(接口) 注册提交：校验验证码后调用认证接口，成功跳转
+// 演示注册：校验验证码后进入选择角色页（正式环境应调用注册接口）
 function handleSubmit() {
-  // 占位：待接入后端认证
+  if (captcha.value.toUpperCase() !== captchaCode.value) {
+    refreshCaptcha()
+    captcha.value = ''
+    return
+  }
+  router.push('/onboarding/role')
 }
 </script>
 

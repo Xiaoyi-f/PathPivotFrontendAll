@@ -25,6 +25,11 @@ const routes = [
     meta: { guestOnly: true },
   },
   {
+    path: '/onboarding/role',
+    name: 'role-select', // 选择角色
+    component: () => import('@/views/onboarding/RoleSelectView.vue'),
+  },
+  {
     path: '/miniprogram',
     name: 'miniprogram', // 微信小程序介绍
     component: () => import('@/views/public/MiniProgramView.vue'),
