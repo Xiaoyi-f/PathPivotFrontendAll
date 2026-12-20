@@ -33,7 +33,7 @@ const experiences = ref<ExperienceItem[]>([
     result: '通过',
     title: '字节跳动-前端开发工程师秋招三面上岸分享',
     summary:
-      '三面主要围绕项目深挖和性能优化展开，手写了一个防抖节流和虚拟列表，面试官很关注对 Vue3 响应式原理的理解。整体节奏很快，建议大家把简历上的每个项目都吃透。',
+      '三面主要围绕项目深挖和性能优化展开，手写了一个防抖节流和虚拟列表，面试官很关注对 Vue3 响应式原理的理解。整体节奏很快，建议大家把简历上的每个项目都吃透。三面主要围绕项目深挖和性能优化展开，手写了一个防抖节流和虚拟列表，面试官很关注对 Vue3 响应式原理的理解。整体节奏很快，建议大家把简历上的每个项目都吃透。三面主要围绕项目深挖和性能优化展开，手写了一个防抖节流和虚拟列表，面试官很关注对 Vue3 响应式原理的理解。整体节奏很快，建议大家把简历上的每个项目都吃透。三面主要围绕项目深挖和性能优化展开，手写了一个防抖节流和虚拟列表，面试官很关注对 Vue3 响应式原理的理解。整体节奏很快，建议大家把简历上的每个项目都吃透。',
     tags: ['Vue3', 'TypeScript', '性能优化', '手撕代码'],
     author: '码上开花',
     authorColor: 'bg-emerald-500',
@@ -437,6 +437,166 @@ onBeforeUnmount(() => {
     pageScrollLocked = false
   }
 })
+
+// ---- 面经详情 ----
+interface CommentItem {
+  id: number
+  author: string
+  authorColor: string
+  time: string
+  text: string
+}
+
+// TODO(接口) 详情正文与评论接入后端数据
+const detailContent: Record<number, string[]> = {
+  1: [
+    '1. 自我介绍',
+    '2. 项目深挖：手写防抖节流与虚拟列表',
+    '3. Vue3 响应式原理：依赖收集与触发更新',
+    '4. 性能优化：首屏加载与长列表渲染实践',
+    '5. 手撕代码：实现一个 Promise.all',
+    '6. 反问环节'
+  ],
+  2: [
+    '1. 自我介绍',
+    '2. 项目经历：实习期间最有挑战的一件事',
+    '3. 数据库：索引优化与事务隔离级别',
+    '4. Java 基础：集合框架与并发',
+    '5. 反问环节',
+  ],
+  3: [
+    '1. 自我介绍',
+    '2. Linux 常用命令与排障思路',
+    '3. Python 脚本：自动化测试用例编写',
+    '4. 算法：数组与字符串双指针',
+    '5. 自动化测试框架的设计思路',
+  ],
+  4: [
+    '1. 自我介绍',
+    '2. Redis 缓存穿透、击穿、雪崩',
+    '3. 消息队列削峰填谷的实现',
+    '4. 分布式锁的几种实现与对比',
+    '5. 手撕代码：LRU 缓存',
+  ],
+  5: [
+    '1. 自我介绍',
+    '2. DP：两道中等难度题目',
+    '3. 概率题：条件概率与期望',
+    '4. 项目与实习经历复盘',
+  ],
+  6: [
+    '1. 自我介绍',
+    '2. 八股：闭包、事件循环、浏览器渲染流程',
+    '3. 手撕：Promise 并发控制',
+    '4. 项目复盘与反问',
+  ],
+  7: ['1. 自我介绍', '2. 为什么选择产品经理', '3. 需求优先级如何排序', '4. 职业规划与实习经历'],
+  8: [
+    '1. 自我介绍',
+    '2. Android 生命周期与内存泄漏排查',
+    '3. 设计题：如何设计一个图片加载框架',
+    '4. 项目复盘与反问',
+  ],
+}
+
+const commentStore = reactive<Record<number, CommentItem[]>>({
+  1: [
+    {
+      id: 1,
+      author: '路人甲',
+      authorColor: 'bg-sky-500',
+      time: '1 小时前',
+      text: '三面这个深度确实有参考价值，感谢分享！',
+    },
+    {
+      id: 2,
+      author: '前端小趴菜',
+      authorColor: 'bg-cyan-500',
+      time: '30 分钟前',
+      text: '防抖节流和虚拟列表这两块我也被问到了。',
+    },
+  ],
+  4: [
+    {
+      id: 1,
+      author: '刷题人',
+      authorColor: 'bg-amber-500',
+      time: '2 天前',
+      text: 'LRU 手撕是高频，收藏了。',
+    },
+  ],
+})
+
+const collectedMap = reactive<Record<number, boolean>>({})
+
+const activeDetailId = ref<number | null>(null)
+const activeDetail = computed(
+  () => experiences.value.find((e) => e.id === activeDetailId.value) ?? null,
+)
+
+function detailLines(item: ExperienceItem) {
+  return detailContent[item.id] ?? [item.summary]
+}
+
+function openDetail(item: ExperienceItem) {
+  activeDetailId.value = item.id
+  commentInput.value = ''
+  commentSort.value = 'latest'
+}
+
+function closeDetail() {
+  activeDetailId.value = null
+}
+
+// 快速跳转到评论区
+const detailScrollRef = ref<HTMLElement | null>(null)
+const commentSectionRef = ref<HTMLElement | null>(null)
+
+function scrollToComments() {
+  const scroller = detailScrollRef.value
+  const target = commentSectionRef.value
+  if (!scroller || !target) return
+  const top =
+    scroller.scrollTop +
+    target.getBoundingClientRect().top -
+    scroller.getBoundingClientRect().top -
+    12
+  scroller.scrollTo({ top, behavior: 'smooth' })
+}
+
+function toggleDetailCollect() {
+  const item = activeDetail.value
+  if (!item) return
+  collectedMap[item.id] = !collectedMap[item.id]
+}
+
+const quickComments = ['面经', '校招面', '简历过了', '求优化思路', 'JVM 调优问啥']
+const commentInput = ref('')
+const commentSort = ref<'latest' | 'hot'>('latest')
+const forwardToFeed = ref(false)
+
+const sortedComments = computed(() => {
+  const item = activeDetail.value
+  if (!item) return []
+  const list = commentStore[item.id] ?? []
+  return commentSort.value === 'hot' ? [...list].reverse() : list
+})
+
+function submitComment() {
+  const item = activeDetail.value
+  const text = commentInput.value.trim()
+  if (!item || !text) return
+  const list = commentStore[item.id] ?? (commentStore[item.id] = [])
+  list.unshift({
+    id: Date.now(),
+    author: '景小枢',
+    authorColor: 'bg-emerald-600',
+    time: '刚刚',
+    text,
+  })
+  commentInput.value = ''
+  commentSort.value = 'latest'
+}
 </script>
 
 <template>
@@ -581,7 +741,8 @@ onBeforeUnmount(() => {
         <article
           v-for="item in filteredList"
           :key="item.id"
-          class="group rounded-2xl border border-stone-200/70 bg-white p-5 shadow-sm transition-all duration-300 hover:border-emerald-200 hover:shadow-md"
+          @click="openDetail(item)"
+          class="group cursor-pointer rounded-2xl border border-stone-200/70 bg-white p-5 shadow-sm transition-all duration-300 hover:border-emerald-200 hover:shadow-md"
         >
           <!-- 公司 / 岗位 / 轮次 / 结果 -->
           <div class="flex flex-wrap items-center gap-2">
@@ -616,7 +777,7 @@ onBeforeUnmount(() => {
             <span
               v-for="tag in item.tags"
               :key="tag"
-              @click="toggleKeyword(tag)"
+              @click.stop="toggleKeyword(tag)"
               class="cursor-pointer rounded-full border border-stone-200 bg-stone-50 px-2.5 py-0.5 text-xs text-stone-500 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600"
             >
               {{ tag }}
@@ -678,7 +839,7 @@ onBeforeUnmount(() => {
             </span>
             <button
               type="button"
-              @click="toggleLike(item.id)"
+              @click.stop="toggleLike(item.id)"
               class="ml-auto flex items-center gap-1 rounded-lg px-2 py-1 transition"
               :class="item.liked ? 'text-rose-500' : 'text-stone-500 hover:text-rose-500'"
             >
@@ -1038,6 +1199,231 @@ onBeforeUnmount(() => {
               </button>
             </div>
           </form>
+        </div>
+      </div>
+    </Transition>
+  </Teleport>
+
+  <!-- 面经详情弹窗 -->
+  <Teleport to="body">
+    <Transition name="editor-fade">
+      <div v-if="activeDetail" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-stone-900/40 backdrop-blur-sm"></div>
+
+        <div
+          class="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl"
+        >
+          <!-- 头部（固定） -->
+          <header class="flex shrink-0 items-center gap-3 border-b border-stone-100 px-6 py-4">
+            <span
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+              :class="activeDetail.authorColor"
+            >
+              {{ activeDetail.author.slice(0, 1) }}
+            </span>
+            <div class="min-w-0">
+              <p class="truncate text-sm font-semibold text-stone-900">{{ activeDetail.author }}</p>
+              <p class="mt-0.5 truncate text-xs text-stone-400">
+                {{ activeDetail.company }} · {{ activeDetail.position }} · 活跃度 5
+              </p>
+            </div>
+            <button
+              type="button"
+              @click="toggleDetailCollect"
+              class="ml-auto flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition"
+              :class="
+                collectedMap[activeDetail.id]
+                  ? 'border-emerald-500 bg-emerald-50 text-emerald-600'
+                  : 'border-stone-200 text-stone-500 hover:border-emerald-300 hover:text-emerald-600'
+              "
+            >
+              <svg
+                class="h-3.5 w-3.5"
+                :fill="collectedMap[activeDetail.id] ? 'currentColor' : 'none'"
+                viewBox="0 0 24 24"
+                stroke-width="1.8"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"
+                />
+              </svg>
+              {{ collectedMap[activeDetail.id] ? '已收藏' : '收藏' }}
+            </button>
+            <button
+              type="button"
+              @click="scrollToComments"
+              class="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100"
+            >
+              <svg
+                class="h-3.5 w-3.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.8"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"
+                />
+              </svg>
+              评论 {{ sortedComments.length }}
+            </button>
+            <button
+              type="button"
+              @click="closeDetail"
+              aria-label="关闭"
+              class="rounded-full p-2 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700"
+            >
+              <svg
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </header>
+
+          <!-- 中部滚动内容（可滑动，隐藏滚动条） -->
+          <div ref="detailScrollRef" class="hide-scrollbar flex-1 overflow-y-auto px-6 py-5">
+            <!-- 标题 -->
+            <h2 class="text-2xl font-bold leading-snug text-stone-900">
+              {{ activeDetail.title }}
+            </h2>
+
+            <!-- 元信息 -->
+            <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-400">
+              <span>{{ activeDetail.time }}</span>
+              <span>浏览 {{ fmtCount(activeDetail.views) }}</span>
+              <span>点赞 {{ fmtCount(activeDetail.likes) }}</span>
+              <span class="rounded-full bg-emerald-50 px-2 py-0.5 font-medium text-emerald-600">
+                面经分享
+              </span>
+            </div>
+
+            <!-- 正文 -->
+            <div class="mt-6 space-y-3 text-[15px] leading-relaxed text-stone-700">
+              <p v-for="(line, i) in detailLines(activeDetail)" :key="i">{{ line }}</p>
+            </div>
+
+            <!-- 标签 -->
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span
+                v-for="tag in activeDetail.tags"
+                :key="tag"
+                class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-600"
+              >
+                #{{ tag }}
+              </span>
+            </div>
+
+            <hr class="my-6 border-stone-100" />
+
+            <!-- 评论区 -->
+            <div ref="commentSectionRef" class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-stone-900">
+                全部评论 ({{ sortedComments.length }})
+              </h3>
+              <div class="flex rounded-lg bg-stone-100 p-0.5 text-xs">
+                <button
+                  type="button"
+                  @click="commentSort = 'latest'"
+                  class="rounded-md px-3 py-1 font-medium transition"
+                  :class="
+                    commentSort === 'latest'
+                      ? 'bg-white text-emerald-600 shadow-sm'
+                      : 'text-stone-500 hover:text-stone-700'
+                  "
+                >
+                  最新
+                </button>
+                <button
+                  type="button"
+                  @click="commentSort = 'hot'"
+                  class="rounded-md px-3 py-1 font-medium transition"
+                  :class="
+                    commentSort === 'hot'
+                      ? 'bg-white text-emerald-600 shadow-sm'
+                      : 'text-stone-500 hover:text-stone-700'
+                  "
+                >
+                  热度
+                </button>
+              </div>
+            </div>
+
+            <!-- 一键发评 -->
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <span class="text-xs text-stone-400">一键发评</span>
+              <button
+                v-for="q in quickComments"
+                :key="q"
+                type="button"
+                @click="commentInput = q"
+                class="rounded-full border border-stone-200 px-3 py-1 text-xs text-stone-600 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600"
+              >
+                {{ q }}
+              </button>
+            </div>
+
+            <!-- 评论输入 -->
+            <div class="mt-3 rounded-2xl border border-stone-200 bg-stone-50/60 p-3">
+              <textarea
+                v-model="commentInput"
+                rows="3"
+                placeholder="首次评论必得 10 牛币"
+                class="w-full resize-none bg-transparent text-sm leading-relaxed text-stone-800 outline-none placeholder:text-stone-400"
+              ></textarea>
+              <div class="mt-2 flex items-center justify-between gap-3">
+                <label class="flex cursor-pointer items-center gap-2 text-xs text-stone-500">
+                  <input
+                    v-model="forwardToFeed"
+                    type="checkbox"
+                    class="h-3.5 w-3.5 accent-emerald-600"
+                  />
+                  同时转发到我的动态
+                </label>
+                <button
+                  type="button"
+                  @click="submitComment"
+                  class="rounded-xl bg-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+                >
+                  评论
+                </button>
+              </div>
+            </div>
+
+            <!-- 评论列表 -->
+            <div v-if="sortedComments.length > 0" class="mt-5 space-y-4">
+              <div v-for="c in sortedComments" :key="c.id" class="flex gap-3">
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                  :class="c.authorColor"
+                >
+                  {{ c.author.slice(0, 1) }}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 text-xs text-stone-400">
+                    <span class="font-medium text-stone-700">{{ c.author }}</span>
+                    <span>{{ c.time }}</span>
+                  </div>
+                  <p class="mt-1 text-sm leading-relaxed text-stone-700">{{ c.text }}</p>
+                </div>
+              </div>
+            </div>
+            <p v-else class="mt-5 py-6 text-center text-sm text-stone-400">
+              还没有评论，来抢沙发～
+            </p>
+          </div>
         </div>
       </div>
     </Transition>
