@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 
 interface ExperienceItem {
   id: number
@@ -407,6 +407,36 @@ function submitPost() {
   closeEditor()
   sortTab.value = 'latest'
 }
+
+// 大屏下锁定页面滚动：只有面经列表内部滚动，页面级滚动条不出现
+let pageScrollLocked = false
+
+function updatePageScrollLock() {
+  const shouldLock = window.matchMedia('(min-width: 1024px)').matches
+  if (shouldLock && !pageScrollLocked) {
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    pageScrollLocked = true
+  } else if (!shouldLock && pageScrollLocked) {
+    document.documentElement.style.overflow = ''
+    document.body.style.overflow = ''
+    pageScrollLocked = false
+  }
+}
+
+onMounted(() => {
+  updatePageScrollLock()
+  window.addEventListener('resize', updatePageScrollLock)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', updatePageScrollLock)
+  if (pageScrollLocked) {
+    document.documentElement.style.overflow = ''
+    document.body.style.overflow = ''
+    pageScrollLocked = false
+  }
+})
 </script>
 
 <template>
